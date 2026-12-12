@@ -7,10 +7,10 @@ module "container_group" {
   version  = "0.2.0"
   for_each = var.container_groups
 
-  name                                = each.value.name
+  name                                = local.container_groups_names[each.key]
   location                            = var.location
   resource_group_name                 = var.resource_group_name
-  tags                                = coalesce(each.value.tags, var.tags)
+  tags                                = local.container_groups_tags[each.key]
   enable_telemetry                    = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   liveness_probe                      = each.value.liveness_probe
   subnet_ids                          = each.value.subnet_ids
